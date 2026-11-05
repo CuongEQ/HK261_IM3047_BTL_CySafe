@@ -127,9 +127,9 @@ export function analyzePassword(password) {
   // Determine level
   let level, label, color;
   if (score >= 80) { level = 'strong'; label = 'Rất Mạnh 💪'; color = 'var(--safe)'; }
-  else if (score >= 60) { level = 'good'; label = 'Khá Tốt 👍'; color = '#22D3EE'; }
+  else if (score >= 60) { level = 'good'; label = 'Khá Tốt 👍'; color = 'var(--blue)'; }
   else if (score >= 40) { level = 'fair'; label = 'Trung Bình ⚠️'; color = 'var(--warn)'; }
-  else if (score >= 20) { level = 'weak'; label = 'Yếu 😟'; color = '#FB923C'; }
+  else if (score >= 20) { level = 'weak'; label = 'Yếu 😟'; color = 'var(--cyan)'; }
   else { level = 'critical'; label = 'Rất Yếu ❌'; color = 'var(--danger)'; }
 
   const crackTime = estimateCrackTime(entropy);

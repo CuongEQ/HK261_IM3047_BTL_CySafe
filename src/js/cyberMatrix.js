@@ -67,18 +67,18 @@ export function initCyberMatrix(canvasId) {
 
     draw() {
       ctx.beginPath();
-      const currentRadius = this.isHub 
+      const currentRadius = this.isHub
         ? this.radius + Math.sin(this.pulsePhase) * 0.8 + 1
         : this.radius;
 
       ctx.arc(this.x, this.y, Math.max(currentRadius, 0.5), 0, Math.PI * 2);
-      
+
       if (this.isHub) {
-        ctx.fillStyle = `rgba(0, 242, 254, ${this.baseAlpha + 0.3})`;
-        ctx.shadowColor = '#00f2fe';
-        ctx.shadowBlur = 10;
+        ctx.fillStyle = `rgba(166, 70, 31, ${this.baseAlpha * 0.65})`;
+        ctx.shadowColor = 'rgba(217, 119, 87, 0.35)';
+        ctx.shadowBlur = 6;
       } else {
-        ctx.fillStyle = `rgba(56, 189, 248, ${this.baseAlpha})`;
+        ctx.fillStyle = `rgba(29, 78, 122, ${this.baseAlpha * 0.45})`;
         ctx.shadowBlur = 0;
       }
       ctx.fill();
@@ -102,9 +102,9 @@ export function initCyberMatrix(canvasId) {
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         if (dist < CONNECTION_DIST) {
-          const alpha = (1 - dist / CONNECTION_DIST) * 0.25;
+          const alpha = (1 - dist / CONNECTION_DIST) * 0.14;
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
+          ctx.strokeStyle = `rgba(29, 78, 122, ${alpha})`;
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
           ctx.stroke();
@@ -116,9 +116,9 @@ export function initCyberMatrix(canvasId) {
             const py = particles[i].y + (particles[j].y - particles[i].y) * progress;
             ctx.beginPath();
             ctx.arc(px, py, 1.5, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-            ctx.shadowColor = '#00f2fe';
-            ctx.shadowBlur = 4;
+            ctx.fillStyle = 'rgba(166, 70, 31, 0.55)';
+            ctx.shadowColor = 'rgba(217, 119, 87, 0.25)';
+            ctx.shadowBlur = 3;
             ctx.fill();
           }
         }
@@ -129,9 +129,9 @@ export function initCyberMatrix(canvasId) {
       const mdy = mouse.y - particles[i].y;
       const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
       if (mdist < CONNECTION_DIST * 1.2) {
-        const malpha = (1 - mdist / (CONNECTION_DIST * 1.2)) * 0.4;
+        const malpha = (1 - mdist / (CONNECTION_DIST * 1.2)) * 0.24;
         ctx.beginPath();
-        ctx.strokeStyle = `rgba(0, 242, 254, ${malpha})`;
+        ctx.strokeStyle = `rgba(166, 70, 31, ${malpha})`;
         ctx.moveTo(particles[i].x, particles[i].y);
         ctx.lineTo(mouse.x, mouse.y);
         ctx.stroke();
