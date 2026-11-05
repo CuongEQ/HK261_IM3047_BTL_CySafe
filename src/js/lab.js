@@ -300,9 +300,9 @@ export function renderLabPage() {
           <span class="lab-filter-label">${icon('layers', 16)} Giao diện:</span>
           <div class="lab-filter-pills" role="tablist" aria-label="Lọc theo giao diện mô phỏng">
             ${Object.entries(CHANNEL_META)
-      .map(([key, meta]) => {
-        const isActive = labState.channelFilter === key;
-        return `
+              .map(([key, meta]) => {
+                const isActive = labState.channelFilter === key;
+                return `
                   <button
                     type="button"
                     role="tab"
@@ -315,8 +315,8 @@ export function renderLabPage() {
                     <span class="lab-pill-count">${channelCounts[key] ?? 0}</span>
                   </button>
                 `;
-      })
-      .join('')}
+              })
+              .join('')}
           </div>
         </div>
 
@@ -324,9 +324,9 @@ export function renderLabPage() {
           <span class="lab-filter-label">${icon('target', 16)} Độ khó:</span>
           <div class="lab-filter-pills" role="tablist" aria-label="Lọc theo mức độ khó">
             ${Object.entries(DIFFICULTY_META)
-      .map(([key, meta]) => {
-        const isActive = labState.difficultyFilter === key;
-        return `
+              .map(([key, meta]) => {
+                const isActive = labState.difficultyFilter === key;
+                return `
                   <button
                     type="button"
                     role="tab"
@@ -338,20 +338,21 @@ export function renderLabPage() {
                     <span class="lab-pill-count">${diffCounts[key] ?? 0}</span>
                   </button>
                 `;
-      })
-      .join('')}
+              })
+              .join('')}
           </div>
         </div>
       </div>
 
       <!-- DANH SÁCH THẺ TÌNH HUỐNG -->
-      ${filteredScenarios.length > 0
-      ? `
+      ${
+        filteredScenarios.length > 0
+          ? `
         <div class="lab-scenario-grid" role="list" aria-label="Danh sách tình huống lừa đảo">
           ${filteredScenarios.map(scenario => renderScenarioCardHTML(scenario, activeScenario.id)).join('')}
         </div>
       `
-      : `
+          : `
         <div class="lab-empty-filter">
           <p>Không có tình huống nào khớp với tổ hợp bộ lọc hiện tại.</p>
           <button type="button" class="btn btn-secondary" id="btn-lab-reset-filters">
@@ -359,7 +360,7 @@ export function renderLabPage() {
           </button>
         </div>
       `
-    }
+      }
 
       <!-- KHÔNG GIAN TƯƠNG TÁC 2 CỘT (.lab-workspace) -->
       <div id="lab-workspace-anchor" class="lab-workspace-anchor"></div>
@@ -492,10 +493,10 @@ function renderWorkspaceInnerHTML(scenario) {
 
         <ul class="lab-discovered-list" aria-live="polite">
           ${scenario.clues
-      .map((clue, idx) => {
-        const isFound = labState.discoveredClues.has(clue.id);
-        if (isFound) {
-          return `
+            .map((clue, idx) => {
+              const isFound = labState.discoveredClues.has(clue.id);
+              if (isFound) {
+                return `
                   <li class="lab-clue-item found" data-focus-clue="${clue.id}" tabindex="0" role="button" aria-label="Xem lại dấu hiệu: ${escapeHtml(clue.label)}">
                     <div class="lab-clue-item-title">
                       <span class="lab-clue-badge-found">🚩 Dấu hiệu #${idx + 1}</span>
@@ -504,15 +505,15 @@ function renderWorkspaceInnerHTML(scenario) {
                     <p class="lab-clue-item-exp">${escapeHtml(clue.explanation)}</p>
                   </li>
                 `;
-        }
-        return `
+              }
+              return `
                 <li class="lab-clue-item locked">
                   <span class="lab-clue-lock-icon" aria-hidden="true">🔒</span>
                   <span>Dấu hiệu bất thường #${idx + 1} — <em>Bấm trực tiếp vào chi tiết đáng ngờ trên màn hình thiết bị</em></span>
                 </li>
               `;
-      })
-      .join('')}
+            })
+            .join('')}
         </ul>
       </div>
 
@@ -523,12 +524,13 @@ function renderWorkspaceInnerHTML(scenario) {
           <span class="lab-step-pill">Bước ${stepNumber}</span>
         </div>
         <p class="lab-roleplay-prompt">
-          ${scenario.channel === 'sms' || scenario.channel === 'chat'
-      ? isBrowserView
-        ? 'Bạn đã mở liên kết sang trình duyệt. Hãy kiểm tra kỹ trang web và chọn hành động ở khung ngay bên dưới màn hình trình duyệt.'
-        : 'Lựa chọn câu trả lời trực tiếp ngay bên trong khung tin nhắn trên màn hình thiết bị.'
-      : 'Chọn câu trả lời ứng phó tại khung lựa chọn ngay bên dưới màn hình cuộc gọi.'
-    }
+          ${
+            scenario.channel === 'sms' || scenario.channel === 'chat'
+              ? isBrowserView
+                ? 'Bạn đã mở liên kết sang trình duyệt. Hãy kiểm tra kỹ trang web và chọn hành động ở khung ngay bên dưới màn hình trình duyệt.'
+                : 'Lựa chọn câu trả lời trực tiếp ngay bên trong khung tin nhắn trên màn hình thiết bị.'
+              : 'Chọn câu trả lời ứng phó tại khung lựa chọn ngay bên dưới màn hình cuộc gọi.'
+          }
         </p>
         <div class="lab-roleplay-controls">
           <button
@@ -720,8 +722,8 @@ function renderInChatChoicesHTML(currentNode, channelType) {
       </div>
       <div class="tpl-inchat-choices-list">
         ${currentNode.choices
-      .map(
-        (choice, idx) => `
+          .map(
+            (choice, idx) => `
           <button
             type="button"
             class="tpl-inchat-choice-btn"
@@ -733,8 +735,8 @@ function renderInChatChoicesHTML(currentNode, channelType) {
             <span class="tpl-inchat-send-icon" aria-hidden="true">➤</span>
           </button>
         `
-      )
-      .join('')}
+          )
+          .join('')}
       </div>
     </div>
   `;
@@ -754,8 +756,8 @@ function renderBelowScreenChoicesHTML(currentNode, promptLabel = 'Chọn cách p
       </div>
       <div class="lab-choices-list">
         ${currentNode.choices
-      .map(
-        (choice, idx) => `
+          .map(
+            (choice, idx) => `
           <button
             type="button"
             class="lab-choice-btn"
@@ -766,8 +768,8 @@ function renderBelowScreenChoicesHTML(currentNode, promptLabel = 'Chọn cách p
             <span class="lab-choice-text">${escapeHtml(choice.text)}</span>
           </button>
         `
-      )
-      .join('')}
+          )
+          .join('')}
       </div>
     </div>
   `;
@@ -801,19 +803,20 @@ function renderSmsTemplate(scenario, currentNode) {
         <span class="tpl-back-arrow" aria-hidden="true">‹ Tin nhắn</span>
         <div class="tpl-sms-contact">
           <div class="tpl-sms-avatar">${hasBrandname ? '🏦' : '💬'}</div>
-          ${hasBrandname
-      ? `
+          ${
+            hasBrandname
+              ? `
             <div class="tpl-sms-brand-row">
               <span class="tpl-sms-brand-badge">Brandname</span>
               <strong class="tpl-sms-sender-name">${escapeHtml(scenario.brandname)}</strong>
             </div>
             <div class="tpl-sms-sender-sub">SĐT / Đầu số: ${escapeHtml(scenario.phone)}</div>
           `
-      : `
+              : `
             <div class="tpl-sms-sender-name">${escapeHtml(scenario.phone)}</div>
             <div class="tpl-sms-sender-sub">Tin nhắn SMS • Không có Brandname</div>
           `
-    }
+          }
         </div>
         <span class="tpl-info-icon" aria-hidden="true">ⓘ</span>
       </div>
@@ -821,11 +824,11 @@ function renderSmsTemplate(scenario, currentNode) {
       <!-- Luồng tin nhắn SMS (Thời gian gửi + Nội dung) -->
       <div class="tpl-sms-stream" id="lab-chat-scroll-stream">
         ${turns
-      .map(turn => {
-        if (turn.type === 'incoming_batch') {
-          return turn.messages
-            .map(
-              msg => `
+          .map(turn => {
+            if (turn.type === 'incoming_batch') {
+              return turn.messages
+                .map(
+                  msg => `
                 <div class="tpl-sms-msg-group">
                   <div class="tpl-sms-time-divider">
                     <span>🕒 ${escapeHtml(msg.time)}</span>
@@ -835,11 +838,11 @@ function renderSmsTemplate(scenario, currentNode) {
                   </div>
                 </div>
               `
-            )
-            .join('');
-        }
-        if (turn.type === 'outgoing_reply') {
-          return `
+                )
+                .join('');
+            }
+            if (turn.type === 'outgoing_reply') {
+              return `
                 <div class="tpl-sms-msg-group outgoing-group">
                   <div class="tpl-sms-time-divider">
                     <span>Bạn • ${escapeHtml(turn.time)}</span>
@@ -849,18 +852,18 @@ function renderSmsTemplate(scenario, currentNode) {
                   </div>
                 </div>
               `;
-        }
-        if (turn.type === 'typing_indicator') {
-          return `
+            }
+            if (turn.type === 'typing_indicator') {
+              return `
                 <div class="tpl-sms-bubble incoming tpl-typing-bubble" aria-live="polite">
                   <span class="lab-typing-dots"><span></span><span></span><span></span></span>
                   <span class="tpl-typing-text">Đang phản hồi...</span>
                 </div>
               `;
-        }
-        return '';
-      })
-      .join('')}
+            }
+            return '';
+          })
+          .join('')}
       </div>
 
       <!-- Lựa chọn câu trả lời NGAY TRONG KHUNG CHAT -->
@@ -931,11 +934,11 @@ function renderChatTemplate(scenario, currentNode) {
       <!-- Luồng tin nhắn Chat (Thời gian gửi + Nội dung + Hoạt ảnh đang phản hồi) -->
       <div class="tpl-chat-stream" id="lab-chat-scroll-stream">
         ${turns
-      .map(turn => {
-        if (turn.type === 'incoming_batch') {
-          return turn.messages
-            .map(
-              msg => `
+          .map(turn => {
+            if (turn.type === 'incoming_batch') {
+              return turn.messages
+                .map(
+                  msg => `
                 <div class="tpl-chat-msg-row incoming">
                   <div class="tpl-chat-mini-avatar" aria-hidden="true">${escapeHtml(scenario.avatar || '👤')}</div>
                   <div class="tpl-chat-bubble-group">
@@ -946,11 +949,11 @@ function renderChatTemplate(scenario, currentNode) {
                   </div>
                 </div>
               `
-            )
-            .join('');
-        }
-        if (turn.type === 'outgoing_reply') {
-          return `
+                )
+                .join('');
+            }
+            if (turn.type === 'outgoing_reply') {
+              return `
                 <div class="tpl-chat-msg-row outgoing">
                   <div class="tpl-chat-bubble outgoing">
                     <div>${escapeHtml(turn.text)}</div>
@@ -958,9 +961,9 @@ function renderChatTemplate(scenario, currentNode) {
                   </div>
                 </div>
               `;
-        }
-        if (turn.type === 'typing_indicator') {
-          return `
+            }
+            if (turn.type === 'typing_indicator') {
+              return `
                 <div class="tpl-chat-msg-row incoming" aria-live="polite">
                   <div class="tpl-chat-mini-avatar" aria-hidden="true">${escapeHtml(scenario.avatar || '👤')}</div>
                   <div class="tpl-chat-bubble incoming tpl-typing-bubble">
@@ -969,10 +972,10 @@ function renderChatTemplate(scenario, currentNode) {
                   </div>
                 </div>
               `;
-        }
-        return '';
-      })
-      .join('')}
+            }
+            return '';
+          })
+          .join('')}
       </div>
 
       <!-- Lựa chọn câu trả lời NGAY TRONG KHUNG CHAT -->
@@ -1031,10 +1034,11 @@ function renderCallTemplate(scenario, currentNode) {
           <div class="tpl-call-speech-header">
             <span>🔊 Nội dung thoại từ đầu dây bên kia:</span>
           </div>
-          ${lastStep?.choiceText
-      ? `<div class="tpl-vc-user-said"><strong>Bạn vừa trả lời:</strong> "${escapeHtml(lastStep.choiceText)}"</div>`
-      : ''
-    }
+          ${
+            lastStep?.choiceText
+              ? `<div class="tpl-vc-user-said"><strong>Bạn vừa trả lời:</strong> "${escapeHtml(lastStep.choiceText)}"</div>`
+              : ''
+          }
           <div class="tpl-call-speech-content">
             ${currentNode.speechHtml}
           </div>
@@ -1142,10 +1146,11 @@ function renderVideoCallTemplate(scenario, currentNode) {
         <div class="tpl-call-speech-header">
           <span>🔊 Nội dung thoại của ${escapeHtml(scenario.username)}:</span>
         </div>
-        ${lastStep?.choiceText
-      ? `<div class="tpl-vc-user-said"><strong>Bạn vừa nói:</strong> "${escapeHtml(lastStep.choiceText)}"</div>`
-      : ''
-    }
+        ${
+          lastStep?.choiceText
+            ? `<div class="tpl-vc-user-said"><strong>Bạn vừa nói:</strong> "${escapeHtml(lastStep.choiceText)}"</div>`
+            : ''
+        }
         <div class="tpl-vc-scammer-said">
           ${currentNode.speechHtml}
         </div>
