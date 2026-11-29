@@ -1,0 +1,19 @@
+{
+  "lan": false,
+  "links": {
+    "editor": {
+      "token": "fMvHbe4ssZVAjVQ7sWEXX1CK",
+      "on": true
+    },
+    "commenter": {
+      "token": "pH-co1TzdKoEaE7GBvawmW_0",
+      "on": true
+    },
+    "viewer": {
+      "token": "tDZylBPptkG3dyLQ0tUyIboB",
+      "on": true
+    }
+  },
+  "guests": [],
+  "port": 4760
+}

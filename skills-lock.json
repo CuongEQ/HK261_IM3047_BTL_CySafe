@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "skills": {
+    "claude-dashboard": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "skillPath": "skills/claude-dashboard/SKILL.md",
+      "computedHash": "e247f059f56505f55ae13a5f6adb7404d1a8c345b872a0f63a43f6bd795bccf3"
+    },
+    "claude-design": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "skillPath": "skills/claude-design/SKILL.md",
+      "computedHash": "f88443da2f531b186fcea246ed14d36bf5eee2771e538e89a0b9f517ab42b13f"
+    },
+    "claude-design-system": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "skillPath": "skills/claude-design-system/SKILL.md",
+      "computedHash": "fb82ea84c905acc84e705a7934db22d5d5ba028964b69e7bdca3d8885e10e570"
+    },
+    "claude-motion": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "skillPath": "skills/claude-motion/SKILL.md",
+      "computedHash": "3b53733405ccf2414880a7b7b58ebd5041983f50d2aae398ef872cca1230fb78"
+    },
+    "motion-director": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "skillPath": "skills/motion-director/SKILL.md",
+      "computedHash": "666115620a3a831e1a67344345849a3e37e55983e9c7bd0d5f5561ad9e8fa00d"
+    }
+  }
+}

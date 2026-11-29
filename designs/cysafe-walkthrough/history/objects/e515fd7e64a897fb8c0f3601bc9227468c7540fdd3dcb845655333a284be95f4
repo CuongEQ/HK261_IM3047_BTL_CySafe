@@ -1,0 +1,4 @@
+{
+  "kind": "css",
+  "text": "#stage { --ground:#FAF9F5; --main:#A6461F; --second:#141413; --accent:#1D4E7A; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }\n.ground { position:absolute; inset:0; background:var(--ground) }\n.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:24px } .words > * { margin:0 }\n.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:84px; line-height:1.05; font-weight:700 } .sub { font-size:36px }"
+}

@@ -1,0 +1,4 @@
+{
+  "kind": "css",
+  "text": "#stage { --ground:#FAF9F5; --main:#A6461F; --second:#141413; --accent:#1D4E7A; --font-sans:'Be Vietnam Pro', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; --font-heading:'Source Serif 4', 'Be Vietnam Pro', 'Noto Sans', Georgia, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, serif; --display:var(--font-heading); --sans:var(--font-sans); color:var(--second); font-family:var(--font-sans) }\n.ground { position:absolute; inset:0; background:var(--ground) }\n.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:24px } .words > * { margin:0 }\n.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:84px; line-height:1.05; font-weight:700 } .sub { font-size:36px }"
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "threads": [
+    {
+      "id": "c_bc2c690120",
+      "anchor": "animation-v1:nth-of-type(1) > at-6640ms:nth-of-type(1) > x0938-y1574:nth-of-type(1) > w0272-h0790:nth-of-type(1)",
+      "label": "0:06",
+      "detail": "at 6.64 s, a box with its top-left corner at x 9.38% y 15.74% of the frame, 2.72% wide and 7.9% tall",
+      "location": {},
+      "status": "resolved",
+      "createdAt": "2026-11-12T07:07:28.657Z",
+      "updatedAt": "2026-11-12T08:32:04.606Z",
+      "messages": [
+        {
+          "id": "m_e085ef96ca",
+          "author": {
+            "kind": "user",
+            "name": "cuongeq"
+          },
+          "text": "Làm cho các dấu X này đồng bộ với sự biến mất của các mối nguy hiểm, đồng thời đồng bộ với sự xuất hiện của radar",
+          "at": "2026-11-12T07:07:28.657Z"
+        },
+        {
+          "id": "m_a456e7f813",
+          "author": {
+            "kind": "agent",
+            "name": "agent"
+          },
+          "text": "Đã đồng bộ hóa hoàn toàn: 3 sóng radar tròn phát ra từ tâm khiên tại các mốc [4.80s, 5.30s, 5.80s], tương ứng với 3 dấu '✕ ĐÃ CHẶN' đóng dấu lên từng thông báo lừa đảo (đồng bộ nhịp âm thanh click foley) và các thông báo nguy hiểm lập tức tan biến (dissolve) sau khi bị chặn, biến mất hoàn toàn trước 6.5s.",
+          "at": "2026-11-12T08:32:04.606Z"
+        }
+      ],
+      "resolvedAt": "2026-11-12T08:32:04.606Z"
+    }
+  ]
+}
