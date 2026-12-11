@@ -25,6 +25,7 @@ export const COMMUNITY_EVENTS = {
   CERTIFICATE_DOWNLOADED: 'certificate_downloaded',
   SOCIAL_LINK_CLICKED: 'social_link_clicked',
   FEEDBACK_OPENED: 'feedback_form_opened',
+  SURVEY_SUBMITTED: 'survey_submitted',
   ELDER_MODE_TOGGLED: 'elder_mode_toggled',
 };
 

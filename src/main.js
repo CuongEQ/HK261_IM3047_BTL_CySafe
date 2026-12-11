@@ -19,9 +19,9 @@ import {
   TIKTOK_URL,
   SITE_URL,
   CAMPAIGN_HASHTAG,
-  FEEDBACK_FORM_URL,
   SHARE_CTA_MESSAGE,
 } from './js/config.js';
+import { renderSurveyPage, renderSurveyResultsPage } from './js/survey.js';
 import campaignsData from './data/campaigns.json';
 import scamTypesData from './data/scamTypes.json';
 import questionsData from './data/questions.json';
@@ -196,7 +196,7 @@ function bindElderToggles(root = document) {
 //   #/home  #/campaigns  #/handbook?category=elderly&scam=3
 //   #/tools?tab=password  #/lab?scenario=call-bank-otp  #/quiz
 // =============================================
-const ROUTES = ['home', 'campaigns', 'handbook', 'tools', 'lab', 'quiz'];
+const ROUTES = ['home', 'campaigns', 'handbook', 'tools', 'lab', 'quiz', 'survey', 'survey-results'];
 const HANDBOOK_GROUP_IDS = ['all', 'family', 'youth', 'worker', 'elderly'];
 
 function resetSimulationState() {
@@ -349,6 +349,8 @@ function showPage(page, params = {}) {
     });
   }
   if (page === 'quiz') initQuizPage();
+  if (page === 'survey') renderSurveyPage({ onNavigate: navigateTo });
+  if (page === 'survey-results') renderSurveyResultsPage({ onNavigate: navigateTo });
 
   // Move focus to main region for screen readers (without scrolling jump)
   document.getElementById('main-content')?.focus({ preventScroll: true });
@@ -1911,6 +1913,8 @@ function initApp() {
       <div id="page-tools" class="page-section"></div>
       <div id="page-lab" class="page-section"></div>
       <div id="page-quiz" class="page-section"></div>
+      <div id="page-survey" class="page-section"></div>
+      <div id="page-survey-results" class="page-section"></div>
     </main>
 
     <footer class="footer">
@@ -1934,6 +1938,8 @@ function initApp() {
             <a href="#/tools" data-page="tools">Công cụ Kiểm tra</a>
             <a href="#/lab" data-page="lab">Phòng Lab Thực hành</a>
             <a href="#/quiz" data-page="quiz">Kiểm tra Chỉ số CSI</a>
+            <a href="#/survey" data-page="survey">Khảo sát & Góp ý</a>
+            <a href="#/survey-results" data-page="survey-results">Tổng hợp Kết quả Khảo sát</a>
           </div>
           <div class="footer-col">
             <h4>Nguồn Chính Thống</h4>
@@ -1958,13 +1964,12 @@ function initApp() {
     </footer>
 
     <!-- Floating Feedback & Rating Button -->
-    <a href="${FEEDBACK_FORM_URL}"
-       target="_blank"
-       rel="noopener noreferrer"
+    <a href="#/survey"
+       data-page="survey"
        class="floating-feedback-btn"
        id="floating-feedback-btn"
        title="Đánh giá & Đóng góp ý kiến cho CySafe Vietnam"
-       aria-label="Đánh giá và đóng góp ý kiến (mở khảo sát trong tab mới)">
+       aria-label="Đánh giá và đóng góp ý kiến — mở trang khảo sát CySafe">
       <div class="feedback-btn-icon-wrap" aria-hidden="true">
         ${icon('message', 18)}
         <span class="feedback-pulse-dot"></span>
@@ -1972,7 +1977,6 @@ function initApp() {
       <div class="feedback-btn-text">
         <span class="feedback-btn-main">
           Đánh giá & Góp ý
-          ${icon('external-link', 12)}
         </span>
         <span class="feedback-btn-sub">Khảo sát người dùng</span>
       </div>
@@ -2003,7 +2007,7 @@ function initApp() {
 
   // Track feedback button click
   document.getElementById('floating-feedback-btn')?.addEventListener('click', () => {
-    trackCommunityEvent(COMMUNITY_EVENTS.FEEDBACK_OPENED, { destination: 'google_form' });
+    trackCommunityEvent(COMMUNITY_EVENTS.FEEDBACK_OPENED, { destination: 'internal_survey' });
   });
 
   // Mobile toggle

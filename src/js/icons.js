@@ -73,6 +73,7 @@ const P = {
   globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
   facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
   tiktok: '<path d="M16 3c.4 2.4 1.9 4 4.5 4.3v3.3a8 8 0 0 1-4.5-1.4v6.3A6 6 0 1 1 10 9.6v3.5a2.6 2.6 0 1 0 2.6 2.6V3z"/>',
+  'bar-chart': '<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>',
 };
 
 export function icon(name, size = 20, extraClass = '') {

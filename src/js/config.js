@@ -18,9 +18,6 @@ export const SITE_URL = `https://${SITE_HOST}`;
 export const CAMPAIGN_HASHTAG = '#AnToanCungCySafe';
 export const CAMPAIGN_SLOGAN = '3 Không – 2 Phải – 1 Báo cáo';
 
-// Liên kết khảo sát góp ý người dùng
-export const FEEDBACK_FORM_URL = 'https://forms.gle/yzQbvsztLVe2Z4gw8';
-
 // Thông điệp kêu gọi hành động mặc định sau khi sao chép nội dung chia sẻ
 export const SHARE_CTA_MESSAGE =
   'Đã sao chép liên kết & nội dung! Hãy dán lên Facebook/TikTok kèm #CySafeVietnam để bảo vệ cộng đồng.';
