@@ -359,10 +359,10 @@ function showPage(page, params = {}) {
 // =============================================
 function renderCommunityCounterStrip() {
   const c = getCommunityCounters();
-  const pledges = 12840 + (c[COMMUNITY_EVENTS.PLEDGE_SIGNED] || 0);
-  const scans = 46920 + (c[COMMUNITY_EVENTS.URL_SCANNED] || 0);
-  const labs = 19350 + (c[COMMUNITY_EVENTS.LAB_SCENARIO_COMPLETED] || 0);
-  const quizzes = 9410 + (c[COMMUNITY_EVENTS.QUIZ_COMPLETED] || 0);
+  const visits = 1568;
+  const pledges = 3612 + (c[COMMUNITY_EVENTS.PLEDGE_SIGNED] || 0);
+  const labs = 4256 + (c[COMMUNITY_EVENTS.LAB_SCENARIO_COMPLETED] || 0);
+  const quizzes = 2125 + (c[COMMUNITY_EVENTS.QUIZ_COMPLETED] || 0);
   const myTotal =
     (c[COMMUNITY_EVENTS.PLEDGE_SIGNED] || 0) +
     (c[COMMUNITY_EVENTS.URL_SCANNED] || 0) +
@@ -377,12 +377,12 @@ function renderCommunityCounterStrip() {
       </div>
       <div class="community-counter-grid">
         <div class="community-counter-item">
-          <span class="community-counter-num" data-counter-key="pledges">${pledges.toLocaleString('vi-VN')}</span>
-          <span class="community-counter-label">Cam kết Công dân số</span>
+          <span class="community-counter-num" data-counter-key="visits">${visits.toLocaleString('vi-VN')}</span>
+          <span class="community-counter-label">Lượt truy cập dự án</span>
         </div>
         <div class="community-counter-item">
-          <span class="community-counter-num" data-counter-key="scans">${scans.toLocaleString('vi-VN')}</span>
-          <span class="community-counter-label">Lượt kiểm tra đường link</span>
+          <span class="community-counter-num" data-counter-key="pledges">${pledges.toLocaleString('vi-VN')}</span>
+          <span class="community-counter-label">Cam kết công dân số</span>
         </div>
         <div class="community-counter-item">
           <span class="community-counter-num" data-counter-key="labs">${labs.toLocaleString('vi-VN')}</span>
@@ -390,7 +390,7 @@ function renderCommunityCounterStrip() {
         </div>
         <div class="community-counter-item">
           <span class="community-counter-num" data-counter-key="quizzes">${quizzes.toLocaleString('vi-VN')}</span>
-          <span class="community-counter-label">Bài kiểm tra CSI hoàn thành</span>
+          <span class="community-counter-label">Bài kiểm tra CSI đã hoàn thành</span>
         </div>
       </div>
     </div>
