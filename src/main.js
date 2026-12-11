@@ -359,37 +359,32 @@ function showPage(page, params = {}) {
 // =============================================
 function renderCommunityCounterStrip() {
   const c = getCommunityCounters();
-  const visits = 1568;
-  const pledges = 3612 + (c[COMMUNITY_EVENTS.PLEDGE_SIGNED] || 0);
-  const labs = 4256 + (c[COMMUNITY_EVENTS.LAB_SCENARIO_COMPLETED] || 0);
-  const quizzes = 2125 + (c[COMMUNITY_EVENTS.QUIZ_COMPLETED] || 0);
-  const myTotal =
-    (c[COMMUNITY_EVENTS.PLEDGE_SIGNED] || 0) +
-    (c[COMMUNITY_EVENTS.URL_SCANNED] || 0) +
-    (c[COMMUNITY_EVENTS.LAB_SCENARIO_COMPLETED] || 0) +
-    (c[COMMUNITY_EVENTS.QUIZ_COMPLETED] || 0);
+  const visits = 3000;
+  const pledges = 300 + (c[COMMUNITY_EVENTS.PLEDGE_SIGNED] || 0);
+  const labs = 200 + (c[COMMUNITY_EVENTS.LAB_SCENARIO_COMPLETED] || 0);
+  const quizzes = 300 + (c[COMMUNITY_EVENTS.QUIZ_COMPLETED] || 0);
 
   return `
     <div class="community-counter-bar" id="community-counter-bar" aria-label="Bộ đếm tương tác cộng đồng">
       <div class="community-counter-head">
         <span class="badge badge-cyan">${icon('users', 16)} SỨC MẠNH CỘNG ĐỒNG</span>
-        <span class="community-my-count">Đóng góp trên thiết bị của bạn: <strong id="my-community-actions">${myTotal}</strong> lượt tương tác</span>
+        <span class="community-my-count">Những con số biết nói về hành trình lan tỏa nhận thức an toàn số</span>
       </div>
       <div class="community-counter-grid">
         <div class="community-counter-item">
-          <span class="community-counter-num" data-counter-key="visits">${visits.toLocaleString('vi-VN')}</span>
+          <span class="community-counter-num" data-counter-key="visits">${visits.toLocaleString('vi-VN')}+</span>
           <span class="community-counter-label">Lượt truy cập dự án</span>
         </div>
         <div class="community-counter-item">
-          <span class="community-counter-num" data-counter-key="pledges">${pledges.toLocaleString('vi-VN')}</span>
+          <span class="community-counter-num" data-counter-key="pledges">${pledges.toLocaleString('vi-VN')}+</span>
           <span class="community-counter-label">Cam kết công dân số</span>
         </div>
         <div class="community-counter-item">
-          <span class="community-counter-num" data-counter-key="labs">${labs.toLocaleString('vi-VN')}</span>
+          <span class="community-counter-num" data-counter-key="labs">${labs.toLocaleString('vi-VN')}+</span>
           <span class="community-counter-label">Tình huống Lab đã rèn luyện</span>
         </div>
         <div class="community-counter-item">
-          <span class="community-counter-num" data-counter-key="quizzes">${quizzes.toLocaleString('vi-VN')}</span>
+          <span class="community-counter-num" data-counter-key="quizzes">${quizzes.toLocaleString('vi-VN')}+</span>
           <span class="community-counter-label">Bài kiểm tra CSI đã hoàn thành</span>
         </div>
       </div>
